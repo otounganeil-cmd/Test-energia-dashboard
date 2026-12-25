@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo, IBM_Plex_Sans } from 'next/font/google';
 import { Providers } from '@/components/Providers';
 import { AppShell } from '@/components/layout/AppShell';
 import './globals.css';
-
-const archivo = Archivo({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-display', display: 'swap' });
-const plex = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
 
 export const metadata: Metadata = {
   title: { default: 'ENERGIA Performance', template: '%s · ENERGIA' },
@@ -16,7 +12,16 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${archivo.variable} ${plex.variable}`} suppressHydrationWarning>
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+        />
+      </head>
       <body>
         <Providers>
           <AppShell>{children}</AppShell>
